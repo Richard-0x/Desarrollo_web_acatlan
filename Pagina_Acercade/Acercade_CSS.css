@@ -227,7 +227,7 @@ nav ul li a:hover {
 
 /* Efecto de hover en las tarjetas */
 .mission-vision .card:hover {
-    transform: translateY(-10px); /* Levanta la tarjeta */
+    transform: translateY(-10px); 
 }
 
 /* Efecto de hover en los enlaces del menú */

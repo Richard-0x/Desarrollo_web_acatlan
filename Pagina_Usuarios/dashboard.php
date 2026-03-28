@@ -116,6 +116,14 @@ $incidentes_criticos = $conn->query("SELECT COUNT(*) as total FROM incidentes WH
                         <i class="bi bi-clipboard-data"></i> Registros
                     </a>
                 </li>
+                <li>
+                    <a href="http://localhost/Proyecto_Desarrollo_web/Pagina_Contacto/ver_mensajes.php" class="nav-link">
+                        <i class="bi bi-clipboard-data"></i> Mensajes
+                    </a>
+                </li>
+
+
+
                 <?php if ($_SESSION['user_rol'] === 'admin'): ?>
                 <li>
                     <a href="ver_usuarios.php" class="nav-link">
@@ -327,5 +335,74 @@ $incidentes_criticos = $conn->query("SELECT COUNT(*) as total FROM incidentes WH
             }
         });
     </script>
+
+        
+            <!--Chatbot (mi corrreo personal)-->
+
+  
+    <style>
+      .chatbot-float {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+      }
+    
+      .chatbot-btn {
+        background: #4285f4;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        transition: all 0.3s;
+      }
+    
+      .chatbot-btn:hover {
+        transform: scale(1.1);
+        background: #3367d6;
+      }
+    
+      .chatbot-iframe {
+        position: absolute;
+        bottom: 70px;
+        right: 0;
+        width: 350px;
+        height: 0;
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: height 0.3s ease-out;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      }
+    
+      .chatbot-iframe.active {
+        height: 430px;
+      }
+    </style>
+    
+    <div class="chatbot-float">
+      <button class="chatbot-btn" onclick="toggleChat()">🤖</button>
+      <iframe class="chatbot-iframe" src="https://console.dialogflow.com/api-client/demo/embedded/992b04e9-d7d7-41e0-ae24-ccff37f91b09"></iframe>
+    </div>
+    
+    <script>
+      function toggleChat() {
+        const iframe = document.querySelector('.chatbot-iframe');
+        const button = document.querySelector('.chatbot-btn');
+        
+        iframe.classList.toggle('active');
+    
+        if (iframe.classList.contains('active')) {
+          button.textContent = '✕';
+        } else {
+          button.textContent = '🤖';
+        }
+      }
+    </script>
+
 </body>
 </html>

@@ -2,8 +2,8 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Servidor: localhost:3307
--- Tiempo de generación: 24-04-2025 a las 02:59:07
+-- Servidor: 127.0.0.1
+-- Tiempo de generación: 29-04-2025 a las 08:12:40
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -48,7 +48,31 @@ CREATE TABLE `calidad_agua` (
 
 INSERT INTO `calidad_agua` (`id`, `fecha_muestreo`, `punto_muestreo`, `ph`, `turbidez`, `oxigeno_disuelto`, `conductividad`, `temperatura`, `dbo5`, `solidos_suspendidos`, `usuario_id`, `observaciones`) VALUES
 (1, '2025-04-16 20:31:45', 'Entrada PTAR', 1.0, 1.00, 1.00, 2.00, 6.0, 5.30, 2.10, 1, 'favorable\r\n'),
-(2, '2025-04-16 23:57:44', 'Entrada PTAR', 7.0, 1.00, 0.30, 0.00, 5.0, 0.33, 0.10, 1, 'echen agua ');
+(2, '2025-04-16 23:57:44', 'Entrada PTAR', 7.0, 1.00, 0.30, 0.00, 5.0, 0.33, 0.10, 1, 'echen agua '),
+(3, '2025-04-26 01:47:54', 'Entrada PTAR', 7.0, 0.02, 0.20, -2.00, 0.5, 0.02, 0.05, 7, 'malo');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `contactos`
+--
+
+CREATE TABLE `contactos` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `telefono` varchar(20) DEFAULT NULL,
+  `mensaje` text NOT NULL,
+  `fecha` timestamp NOT NULL DEFAULT current_timestamp(),
+  `guardado` tinyint(4) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `contactos`
+--
+
+INSERT INTO `contactos` (`id`, `nombre`, `email`, `telefono`, `mensaje`, `fecha`, `guardado`) VALUES
+(4, 'Ricardo', 'ricardo@unam.mx', '01155564878', 'Prueba de mensaje de contacto', '2025-04-29 06:11:17', 1);
 
 -- --------------------------------------------------------
 
@@ -163,7 +187,7 @@ CREATE TABLE `mantenimientos` (
 --
 
 INSERT INTO `mantenimientos` (`id`, `equipo`, `tipo`, `fecha_programada`, `fecha_realizacion`, `descripcion`, `usuario_id`, `tecnico_asignado`, `estado`, `evidencia`) VALUES
-(1, 'Sistema de Cloración', 'Correctivo', '2025-04-17', '2025-04-17 04:58:46', 'Limpieza', 1, 'yo', 'Completado', ''),
+(1, 'Sistema de Cloración', 'Correctivo', '2025-04-17', '2025-04-26 09:18:11', 'Limpieza', 1, 'yo', 'Completado', ''),
 (2, 'Reactor Biológico', 'Correctivo', '2025-05-08', '2025-04-17 07:01:26', 'limpieza', 1, 'yo', 'Completado', '');
 
 -- --------------------------------------------------------
@@ -191,7 +215,7 @@ CREATE TABLE `muestreos` (
 --
 
 INSERT INTO `muestreos` (`id`, `normativa`, `parametro`, `punto_muestreo`, `frecuencia`, `proxima_fecha`, `responsable_id`, `metodo_analisis`, `limite_maximo`, `observaciones`, `estado`) VALUES
-(1, 'NOM-001-SEMARNAT-2021', 'coliformes', 'Descarga Final', 'Quincenal', '2025-04-18', 2, '1000-2455', 0.20, 'muestreo', 'Pendiente');
+(1, 'NOM-001-SEMARNAT-2021', 'coliformes', 'Descarga Final', 'Quincenal', '2025-04-18', 2, '1000-2455', 0.20, 'muestreo', 'Atrasado');
 
 -- --------------------------------------------------------
 
@@ -244,7 +268,8 @@ INSERT INTO `riegos` (`id`, `fecha`, `hora_inicio`, `hora_termino`, `zona_regada
 (1, '2025-04-16', '17:03:00', '06:04:00', 'Estadio', 'BCM-03A', 2.00, 3.00, 1.00, 1.00, 2.00, 2.00, 'bien\r\n', '2025-04-16 22:11:31'),
 (2, '2025-04-16', '17:12:00', '06:13:00', 'Estadio', 'BCM-03A', 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 'bien\r\n', '2025-04-16 22:12:14'),
 (3, '2025-04-16', '06:23:00', '19:24:00', 'Polvorín', 'BCM-03B', 2.60, 0.11, 1.00, 0.10, 2.00, 2.00, 'bien\r\n', '2025-04-16 22:23:28'),
-(4, '2025-04-16', '00:50:00', '01:51:00', 'Estadio', 'BCM-03B', 1.00, 1.00, 1.00, 2.00, 2.00, 4.00, 'Excelente', '2025-04-17 04:50:20');
+(4, '2025-04-16', '00:50:00', '01:51:00', 'Estadio', 'BCM-03B', 1.00, 1.00, 1.00, 2.00, 2.00, 4.00, 'Excelente', '2025-04-17 04:50:20'),
+(5, '2025-04-03', '14:18:00', '14:18:00', 'Polvorín', 'BCM-03A', 0.02, 0.01, 0.02, -0.01, 0.01, 0.01, 'bien', '2025-04-26 07:17:29');
 
 -- --------------------------------------------------------
 
@@ -271,7 +296,8 @@ INSERT INTO `usuarios` (`id`, `nombre`, `email`, `password`, `rol`, `fecha_regis
 (3, 'Emiliano', '423122@unam.mx', '$2y$10$dEPDa5/LQoUIgp06lZevxe1xJiwAXdHKDtonUSm13Yq0u6C2VwAEa', 'visitante', '2025-04-16 02:47:40'),
 (4, 'AdminPTAR2', 'adminptar2@unam.mx', '$2y$10$IDbtMumTOjzK5lEPKXTQpumfE7HRoswjzj7pptLqKlLrj2nVhHOE6', 'visitante', '2025-04-16 02:52:50'),
 (5, 'Kanye West', 'kanye@unam.mx', '$2y$10$rGLgCcykHyojQGOhHmiI2.REucSOhhTaa3ugo4gdk3h6diEPdxpau', 'admin', '2025-04-16 22:41:58'),
-(6, 'Jorge', 'jorge@unam.mx', '$2y$10$k3/9pUe6yV1vhOsTUb.7TepkPGthxuQ/J3izg9YKrYLbMtWpsa3ke', 'visitante', '2025-04-17 04:17:50');
+(6, 'Jorge', 'jorge@unam.mx', '$2y$10$k3/9pUe6yV1vhOsTUb.7TepkPGthxuQ/J3izg9YKrYLbMtWpsa3ke', 'visitante', '2025-04-17 04:17:50'),
+(7, 'Ricardo Lopez Ramirez', 'ricardo@unam.mx', '$2y$10$F5VEIFBLSmhsaiD.pGoRMemNMlSARQjd1hTFZGoAw.svHocxS8ica', 'visitante', '2025-04-24 06:58:54');
 
 --
 -- Índices para tablas volcadas
@@ -283,6 +309,12 @@ INSERT INTO `usuarios` (`id`, `nombre`, `email`, `password`, `rol`, `fecha_regis
 ALTER TABLE `calidad_agua`
   ADD PRIMARY KEY (`id`),
   ADD KEY `usuario_id` (`usuario_id`);
+
+--
+-- Indices de la tabla `contactos`
+--
+ALTER TABLE `contactos`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indices de la tabla `flujos`
@@ -349,7 +381,13 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `calidad_agua`
 --
 ALTER TABLE `calidad_agua`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT de la tabla `contactos`
+--
+ALTER TABLE `contactos`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `flujos`
@@ -391,13 +429,13 @@ ALTER TABLE `reset_tokens`
 -- AUTO_INCREMENT de la tabla `riegos`
 --
 ALTER TABLE `riegos`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- Restricciones para tablas volcadas

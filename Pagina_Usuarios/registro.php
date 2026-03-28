@@ -1,3 +1,4 @@
+
 <?php
 include 'conexion.php';
 
@@ -20,16 +21,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Hashear contraseña
     $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-    // Insertar en BD
-    $sql = "INSERT INTO usuarios (nombre, email, password) VALUES (?, ?, ?)";
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("sss", $nombre, $email, $hashed_password);
+    // Rol por defecto
+    $rol = "visitante";
 
+    // Insertar en BD
+    $sql = "INSERT INTO usuarios (nombre, email, password, rol) VALUES (?, ?, ?, ?)";
+    $stmt = $conn->prepare($sql);
+
+    if (!$stmt) {
+        die("Error en prepare: " . $conn->error);
+    }
+
+    $stmt->bind_param("ssss", $nombre, $email, $hashed_password, $rol);
+
+   
     if ($stmt->execute()) {
         header("Location: index.html?registro=exitoso");
         exit();
     } else {
-        die("Error al registrar: " . $stmt->error);
+        die("Error al registrar: " . $stmt->error . " | MySQL: " . $conn->error);
     }
 }
 ?>
+
+
+
+

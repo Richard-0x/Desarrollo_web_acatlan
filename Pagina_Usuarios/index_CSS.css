@@ -20,8 +20,8 @@ header {
     justify-content: center;
     position:relative;
     width: 100%;
-    box-shadow: 0px 5px 10px rgb(215,165,50);
-    background: linear-gradient(to right, rgb(215,165,50), rgb(0,178,169));
+    box-shadow: 0px 5px 10px white;
+    background: linear-gradient(to right, rgb(0,62,91), rgb(0,178,169) );
     margin: 0;
     padding: 0;
 }
@@ -58,7 +58,7 @@ header h2 {
     border-radius: 10px;
     margin: 20px auto;
     width: fit-content;
-    background: linear-gradient(to right, rgb(215,165,50), rgb(0,178,169));
+    background: linear-gradient(to right, rgb(0,62,91), rgb(0,178,169) );
 }
 
 .navbar a {
@@ -115,7 +115,7 @@ footer {
     bottom: 0;
     width: 100%;
     font-weight: bold;
-    background: linear-gradient(to right,  rgb(215,165,50), rgb(0,178,169));
+    background: linear-gradient(to right, rgb(0,62,91), rgb(0,178,169) );
 }
 
 

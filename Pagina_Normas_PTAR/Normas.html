@@ -17,7 +17,7 @@
                 <div class="header-contenido">
                     <img src="../Pagina_Contacto/Imagenes_Contacto_pag/Logo-UNAM.png" alt="Logo de UNAM">
 
-                    <h2>Norma |NOM|</h2>
+                    <h2 style="font-size: 60px; font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;" >Norma |NOM|</h2>
 
                     <img src="../Pagina_Contacto/Imagenes_Contacto_pag/logo-fes.png" alt="Logo de FES">
                 </div>
@@ -82,6 +82,74 @@
                     <p>Dirección: Av. Jardines de San Mateo s/n, Sta Cruz Acatlan, 53150 Naucalpan de Juárez, Méx.</p>
                     <p>&copy; 2025 Planta de Aguas Residuales. Todos los derechos reservados.</p>
                 </footer>
+
+
+                <!--Chatbot (mi corrreo personal)-->
+
+  
+    <style>
+        .chatbot-float {
+          position: fixed;
+          bottom: 20px;
+          right: 20px;
+          z-index: 1000;
+        }
+      
+        .chatbot-btn {
+          background: #4285f4;
+          color: white;
+          border: none;
+          border-radius: 50%;
+          width: 60px;
+          height: 60px;
+          font-size: 24px;
+          cursor: pointer;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+          transition: all 0.3s;
+        }
+      
+        .chatbot-btn:hover {
+          transform: scale(1.1);
+          background: #3367d6;
+        }
+      
+        .chatbot-iframe {
+          position: absolute;
+          bottom: 70px;
+          right: 0;
+          width: 350px;
+          height: 0;
+          border: none;
+          border-radius: 12px;
+          overflow: hidden;
+          transition: height 0.3s ease-out;
+          box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+      
+        .chatbot-iframe.active {
+          height: 430px;
+        }
+      </style>
+      
+      <div class="chatbot-float">
+        <button class="chatbot-btn" onclick="toggleChat()">🤖</button>
+        <iframe class="chatbot-iframe" src="https://console.dialogflow.com/api-client/demo/embedded/992b04e9-d7d7-41e0-ae24-ccff37f91b09"></iframe>
+      </div>
+      
+      <script>
+        function toggleChat() {
+          const iframe = document.querySelector('.chatbot-iframe');
+          const button = document.querySelector('.chatbot-btn');
+          
+          iframe.classList.toggle('active');
+      
+          if (iframe.classList.contains('active')) {
+            button.textContent = '✕';
+          } else {
+            button.textContent = '🤖';
+          }
+        }
+      </script>
 
         </body>
 
